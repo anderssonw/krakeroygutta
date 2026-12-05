@@ -139,7 +139,7 @@ export const actions = {
 			physical: zfd.numeric(z.number().int().min(1).max(99)),
 			skill: zfd.numeric(z.number().int().min(1).max(99)),
 			morale: zfd.numeric(z.number().int().min(1).max(99)),
-			price: zfd.numeric(z.number().int().min(500).max(10000)),
+			price: zfd.numeric(z.number().int().min(500)),
 			inform_image: zfd.text(z.string().optional()),
 			outofform_image: zfd.text(z.string().optional())
 		});
