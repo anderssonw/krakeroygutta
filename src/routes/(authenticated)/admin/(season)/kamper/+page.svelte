@@ -64,6 +64,7 @@
 			<Dialog.Description>Velg hjemmelag og bortelag for den nye kampen.</Dialog.Description>
 		</Dialog.Header>
 		<form
+			class="min-w-0"
 			action="?/createMatch"
 			method="post"
 			use:enhance={() => {
@@ -79,13 +80,21 @@
 			}}
 		>
 			<input type="hidden" name="seasonId" value={page.url.searchParams.get('seasonId')} />
-			<div class="grid grid-cols-[1fr_1fr] gap-4 py-4">
-				{#snippet teamSelect(fieldName: string, id: string, label: string, selectedValue: string | undefined, onchange: (v: string | undefined) => void)}
-					<div class="grid gap-2">
+			<div class="grid grid-rows-[1fr_1fr] gap-4 py-4">
+				{#snippet teamSelect(
+					fieldName: string,
+					id: string,
+					label: string,
+					selectedValue: string | undefined,
+					onchange: (v: string | undefined) => void
+				)}
+					<div class="grid min-w-0 gap-2">
 						<Label for={id}>{label}</Label>
 						<Select.Root type="single" name={fieldName} value={selectedValue} onValueChange={onchange}>
-							<Select.Trigger class="w-full" {id}>
-								{teams.find((team) => team.id.toString() === selectedValue)?.name ?? 'Velg lag'}
+							<Select.Trigger class="w-full min-w-0" {id}>
+								<span class="min-w-0 flex-1 truncate text-left">
+									{teams.find((team) => team.id.toString() === selectedValue)?.name ?? 'Velg lag'}
+								</span>
 							</Select.Trigger>
 							<Select.Content>
 								<Select.Group>
