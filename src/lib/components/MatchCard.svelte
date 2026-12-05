@@ -89,12 +89,6 @@
 	let awayAssistPlayers = $derived(getTeamPlayerStats(match.goals, match.away_team, (g) => g.assist_player_id));
 	let homeClutchPlayers = $derived(getTeamPlayerStats(match.clutches, match.home_team, (c) => (c.is_negative ? null : c.clutch_player_id)));
 	let awayClutchPlayers = $derived(getTeamPlayerStats(match.clutches, match.away_team, (c) => (c.is_negative ? null : c.clutch_player_id)));
-	let homeNegativeClutchPlayers = $derived(
-		getTeamPlayerStats(match.clutches, match.home_team, (c) => (c.is_negative ? c.clutch_player_id : null))
-	);
-	let awayNegativeClutchPlayers = $derived(
-		getTeamPlayerStats(match.clutches, match.away_team, (c) => (c.is_negative ? c.clutch_player_id : null))
-	);
 </script>
 
 <Card class="mx-auto max-w-md gap-3">
@@ -103,17 +97,17 @@
 			Kamp {matchNumber}
 		</CardTitle>
 
-		<div class="grid grid-cols-[1fr_auto_1fr] items-center justify-center text-sm">
-			<div class="flex items-center gap-2">
-				<div class="h-3 w-3 rounded-full" style="background-color: {match.home_team.color};"></div>
-				<span class="font-medium">{match.home_team.name}</span>
+		<div class="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center justify-center gap-2 text-sm">
+			<div class="flex min-w-0 items-center gap-2">
+				<div class="h-3 w-3 shrink-0 rounded-full" style="background-color: {match.home_team.color};"></div>
+				<span class="truncate font-medium">{match.home_team.name}</span>
 			</div>
 
-			<span class="place-self-center text-sm font-bold">{homeGoals} - {awayGoals}</span>
+			<span class="place-self-center text-sm font-bold whitespace-nowrap">{homeGoals} - {awayGoals}</span>
 
-			<div class="flex items-center gap-2 place-self-end">
-				<span class="font-medium">{match.away_team.name}</span>
-				<div class="h-3 w-3 rounded-full" style="background-color: {match.away_team.color};"></div>
+			<div class="flex min-w-0 items-center justify-end gap-2">
+				<span class="truncate font-medium">{match.away_team.name}</span>
+				<div class="h-3 w-3 shrink-0 rounded-full" style="background-color: {match.away_team.color};"></div>
 			</div>
 		</div>
 	</CardHeader>
@@ -125,7 +119,7 @@
 				<Accordion.Content class="pb-0">
 					<div class="space-y-8 pt-3">
 						{#if isAdmin}
-							<div class="grid grid-cols-[1fr_1fr] gap-2">
+							<div class="grid grid-rows-[1fr_1fr] gap-2">
 								<Button variant="outline" size="sm" onclick={() => (goalDialogOpen = true)}>
 									<IconTarget class="mr-2 h-4 w-4" />
 									Nytt mål
@@ -200,11 +194,6 @@
 										>
 											<span class="flex items-center font-medium">
 												{getPlayerName(clutch.clutch_player_id)}
-												{#if clutch.is_negative}
-													<IconMinus class="ml-2 inline h-4 w-4 text-red-500" />
-												{:else}
-													<IconPlus class="ml-2 inline h-4 w-4 text-green-500" />
-												{/if}
 											</span>
 											<form
 												action="?/deleteClutch"
@@ -307,13 +296,6 @@
 							{@render statsSection('Mål', IconTarget, homeGoalPlayers, awayGoalPlayers, 'Ingen mål')}
 							{@render statsSection('Assists', IconTargetPlus, homeAssistPlayers, awayAssistPlayers, 'Ingen assists')}
 							{@render statsSection('C-momenter', IconTrophy, homeClutchPlayers, awayClutchPlayers, 'Ingen c-momenter')}
-							{@render statsSection(
-								'Negative C-momenter',
-								IconTrophyBroken,
-								homeNegativeClutchPlayers,
-								awayNegativeClutchPlayers,
-								'Ingen negative c-momenter'
-							)}
 						{/if}
 					</div>
 				</Accordion.Content>
@@ -482,10 +464,6 @@
 					(v) => (clutchPlayerId = v),
 					'Bortelag'
 				)}
-			</div>
-			<div class="mb-4 flex justify-between">
-				<Label class="text-xs font-medium text-muted-foreground" for="isNegative">Negativt C-moment?</Label>
-				<input type="checkbox" name="isNegative" id="isNegative" />
 			</div>
 			<Dialog.Footer>
 				<Button variant="outline" onclick={() => (clutchDialogOpen = false)}>Avbryt</Button>
